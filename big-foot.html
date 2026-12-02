@@ -395,7 +395,12 @@
         <svg id="viz"></svg>
     </div>
 
-    <div id="tooltip"></div>
+    <div id="tooltip">
+        <div class="t-title"></div>
+        <div class="t-row"><span>Year</span><span class="t-val t-year"></span></div>
+        <div class="t-row"><span>Location</span><span class="t-val t-location"></span></div>
+        <div class="t-class"></div>
+    </div>
 
     <script>
         const loading = document.getElementById('loading');
@@ -587,14 +592,13 @@
                             'Class C': 'Second-hand Report'
                         };
 
-                        tooltip
-                            .html(`
-                                <div class="t-title">${d.title || 'Unknown Sighting'}</div>
-                                <div class="t-row"><span>Year</span><span class="t-val">${d.year || 'Unknown'}</span></div>
-                                <div class="t-row"><span>Location</span><span class="t-val">${d.lat.toFixed(2)}°N, ${Math.abs(d.lon).toFixed(2)}°W</span></div>
-                                <div class="t-class ${classType}">${classLabel[d.classification] || d.classification}</div>
-                            `)
-                            .classed('visible', true);
+                        tooltip.select('.t-title').text(d.title || 'Unknown Sighting');
+                        tooltip.select('.t-year').text(d.year || 'Unknown');
+                        tooltip.select('.t-location').text(`${d.lat.toFixed(2)}°N, ${Math.abs(d.lon).toFixed(2)}°W`);
+                        tooltip.select('.t-class')
+                            .attr('class', `t-class ${classType}`)
+                            .text(classLabel[d.classification] || d.classification);
+                        tooltip.classed('visible', true);
 
                         positionTooltip(event);
                     })

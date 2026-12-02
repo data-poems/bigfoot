@@ -431,7 +431,12 @@
 
     <canvas id="canvas"></canvas>
 
-    <div id="tooltip"></div>
+    <div id="tooltip">
+        <div class="t-title"></div>
+        <div class="t-row"><span>Year</span> <span class="t-val t-year"></span></div>
+        <div class="t-row"><span>Location</span> <span class="t-val t-location"></span></div>
+        <div class="t-class"></div>
+    </div>
 
     <script>
         const canvas = document.getElementById('canvas');
@@ -800,12 +805,10 @@
                 'Class C': 'Second-hand Report'
             };
 
-            tooltip.innerHTML = `
-                <div class="t-title">${d.title || 'Unknown Sighting'}</div>
-                <div class="t-row"><span>Year</span> <span class="t-val">${d.year || 'Unknown'}</span></div>
-                <div class="t-row"><span>Location</span> <span class="t-val">${d.lat.toFixed(3)}, ${d.lon.toFixed(3)}</span></div>
-                <div class="t-class">${classLabel[d.classification] || d.classification}</div>
-            `;
+            tooltip.querySelector('.t-title').textContent = d.title || 'Unknown Sighting';
+            tooltip.querySelector('.t-year').textContent = d.year || 'Unknown';
+            tooltip.querySelector('.t-location').textContent = `${d.lat.toFixed(3)}, ${d.lon.toFixed(3)}`;
+            tooltip.querySelector('.t-class').textContent = classLabel[d.classification] || d.classification;
 
             const tooltipRect = tooltip.getBoundingClientRect();
             const isMobile = window.innerWidth <= 768;
